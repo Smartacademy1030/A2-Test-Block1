@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Deutsch A2 – Test Kapitel 1</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f7f4ec;--card:#fff;--ink:#1d2a44;--mut:#5d6882;--line:#d9d4c3;--acc:#2f4a9e;--yel:#f2b705;--ok:#1f7a4d;--okbg:#e2f4ea;--no:#b3261e;--nobg:#fbe5e3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a2b;--card:#1d2540;--ink:#eef0f7;--mut:#a3accb;--line:#34406a;--acc:#8fa8ff;--yel:#f2b705;--ok:#7fdca8;--okbg:#17382b;--no:#ff9c94;--nobg:#432225}}
+:root[data-theme="dark"]{--bg:#141a2b;--card:#1d2540;--ink:#eef0f7;--mut:#a3accb;--line:#34406a;--acc:#8fa8ff;--ok:#7fdca8;--okbg:#17382b;--no:#ff9c94;--nobg:#432225}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Trebuchet MS",system-ui,sans-serif}
+main{max-width:680px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;margin:.2em 0 .1em;border-left:8px solid var(--yel);padding-left:12px}
+.sub{color:var(--mut);margin:0 0 18px 20px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--mut);font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:14px}
+.psg{background:var(--bg);border-left:4px solid var(--yel);padding:10px 14px;margin:0 0 14px;font-size:.98rem;border-radius:0 6px 6px 0}
+.q{font-size:1.15rem;font-weight:700;margin:0 0 14px}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:8px;padding:11px 14px;margin:8px 0;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.opt.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opt.no{background:var(--nobg);border-color:var(--no);color:var(--no)}
+.btn{font:inherit;font-weight:700;background:var(--acc);color:#fff;border:0;border-radius:8px;padding:11px 22px;cursor:pointer;margin-top:12px}
+:root:not([data-theme="light"]) .btn{color:#10162b}
+.fb{min-height:1.5em;margin-top:8px;font-weight:700}
+.big{font-size:3.2rem;font-weight:800;margin:0;line-height:1.1}
+.row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line)}
+.rv{padding:10px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.rv b{color:var(--no)}.rv span{color:var(--ok);font-weight:700}
+.lb{display:block;margin-top:12px;font-size:.9rem;color:var(--mut)}
+.lb input{display:block;width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:4px}
+.lb input:focus{outline:3px solid var(--acc);outline-offset:1px}
+.opt.sel{border-color:var(--acc);background:var(--bg);font-weight:700}
+.btn:disabled{opacity:.45;cursor:default}
+.nav{display:flex;gap:10px;flex-wrap:wrap}
+</style></head><body><main>
+<h1>Deutsch A2 – Test zu Kapitel 1</h1>
+<p class="sub">168 Fragen in einem Test – Grammatik, Nebensätze, Wortschatz, Leseverstehen und Konnektoren</p>
+<div id="app"></div>
+</main>
+<script>
+const SCRIPT_URL="https://script.google.com/macros/s/AKfycbxl8-KOOdD73Fhu3lfu8o8k591J-WngZgb6rnksq8KRUpCdsS1OYQzkxy_tC_PW3Ns96w/exec";
+const app=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function devId(){let d="";try{d=localStorage.getItem("a2dev")||"";if(!d){d=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem("a2dev",d)}}catch(e){d="x"+Math.random().toString(36).slice(2)}return d}
+let QS=[],PS=[],ans=[],i=0,code="";
+function gate(){
+  app.innerHTML=`<div class="card"><p class="q">Zugangscode eingeben</p><p>Du hast den Code von Smart Academy erhalten. Jeder Code kann nur einmal verwendet werden. Die Fragen erscheinen nach der Code-Prüfung.</p><label class="lb">Code<input id="cd" autocomplete="off" autocapitalize="characters" placeholder="XXXX-XXXX"></label><div class="fb" id="cm" aria-live="polite"></div><button class="btn" id="go">Test starten</button></div>`;
+  const b=document.getElementById("go"),m=document.getElementById("cm");
+  const go=async()=>{
+    const c=document.getElementById("cd").value.trim().toUpperCase().replace(/[^A-Z0-9]/g,"");
+    if(c.length!==8){m.style.color="var(--no)";m.textContent="Bitte gib deinen Code ein (8 Zeichen).";return}
+    b.disabled=true;m.style.color="var(--mut)";m.textContent="Code wird geprüft …";
+    try{
+      const r=await fetch(`${SCRIPT_URL}?action=claim&code=${c}&device=${encodeURIComponent(devId())}`);const j=await r.json();
+      if(j.ok){code=c;QS=j.questions;PS=j.passages;ans=new Array(QS.length).fill(null);i=0;show();return}
+      m.style.color="var(--no)";m.textContent=j.reason==="used"?"Dieser Code wurde bereits verwendet.":j.reason==="invalid"?"Ungültiger Code.":"Der Code konnte nicht geprüft werden.";
+    }catch(e){m.style.color="var(--no)";m.textContent="Keine Verbindung zum Server. Bitte später erneut versuchen."}
+    b.disabled=false;
+  };
+  b.onclick=go;document.getElementById("cd").onkeydown=e=>{if(e.key==="Enter")go()};
+}
+function show(){
+  const q=QS[i];
+  app.innerHTML=`<div class="meta"><span>${esc(q.s)}</span><span>Frage ${i+1} von ${QS.length}</span></div><div class="bar"><i style="width:${i/QS.length*100}%"></i></div><div class="card">${q.p>=0?`<p class="psg">${esc(PS[q.p])}</p>`:""}<p class="q">${esc(q.q)}</p><div id="o"></div><div class="nav"><button class="btn" id="bk" style="background:var(--mut)" ${i?"":"hidden"}>Zurück</button><button class="btn" id="nx" ${ans[i]==null?"disabled":""}>${i<QS.length-1?"Weiter":"Test beenden"}</button></div></div>`;
+  const box=document.getElementById("o"),nx=document.getElementById("nx");
+  q.o.forEach(t=>{const b=document.createElement("button");b.className="opt"+(ans[i]===t?" sel":"");b.textContent=t;
+    b.onclick=()=>{ans[i]=t;[...box.children].forEach(x=>x.classList.toggle("sel",x===b));nx.disabled=false};box.appendChild(b)});
+  nx.onclick=()=>{i<QS.length-1?(i++,show()):finish()};
+  document.getElementById("bk").onclick=()=>{i--;show()};
+  window.scrollTo(0,0);
+}
+function finish(){
+  app.innerHTML=`<div class="bar"><i style="width:100%"></i></div><div class="card"><p class="q">Test beendet</p><p>Gib deine Daten ein und sende den Test ab. Danach siehst du dein Ergebnis.</p><label class="lb">Name<input id="fn" autocomplete="name"></label><label class="lb">Telefonnummer<input id="fp" type="tel" autocomplete="tel"></label><label class="lb">E-Mail<input id="fe" type="email" autocomplete="email"></label><div class="fb" id="fm" aria-live="polite"></div><div class="nav"><button class="btn" id="sd">Test absenden</button><button class="btn" id="dl" hidden style="background:var(--mut)">Antworten herunterladen</button></div></div>`;
+  const fm=document.getElementById("fm"),sd=document.getElementById("sd"),v=id=>document.getElementById(id).value.trim();
+  const say=(t,c)=>{fm.style.color=c;fm.textContent=t};
+  document.getElementById("dl").onclick=()=>{
+    const t=`Code: ${code}\nName: ${v("fn")}\nTelefon: ${v("fp")}\nE-Mail: ${v("fe")}\n\n`+QS.map((q,k)=>`${k+1}. ${q.q} -> ${ans[k]||"(keine Antwort)"}`).join("\n");
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/plain;charset=utf-8"}));a.download="Deutsch-A2-Antworten.txt";document.body.appendChild(a);a.click();a.remove();
+  };
+  sd.onclick=async()=>{
+    if(!v("fn")||!/^\S+@\S+\.\S+$/.test(v("fe"))){say("Bitte Namen und eine gültige E-Mail-Adresse eingeben.","var(--no)");return}
+    sd.disabled=true;say("Wird gesendet … bitte warten","var(--mut)");
+    let err="";
+    for(let t=0;t<3;t++){
+      try{
+        const r=await fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({code,device:devId(),name:v("fn"),telefon:v("fp"),email:v("fe"),answers:ans})});
+        const j=await r.json();
+        if(j.ok){result(j);return}
+        err=j.reason==="noclaim"?"Code für dieses Gerät nicht gültig":"Serverfehler";
+        if(j.reason==="noclaim"||j.reason==="bad")break;
+      }catch(x){err="Keine Verbindung"}
+      await wait(1500*(t+1));
+    }
+    sd.disabled=false;sd.textContent="Erneut senden";
+    say(`Senden nicht möglich (${err}). Deine Antworten sind noch gespeichert: Bitte „Erneut senden“ klicken und die Seite nicht neu laden. Klappt es weiterhin nicht, „Antworten herunterladen“ und per E-Mail an training@smartacademy.at senden.`,"var(--no)");
+    document.getElementById("dl").hidden=false;
+  };
+}
+function result(j){
+  const secs=j.sections.map(s=>`<div class="row"><span>${esc(s[0])}</span><b>${s[1]} / ${s[2]}</b></div>`).join("");
+  const wrong=j.wrong.map(w=>`<div class="rv">${esc(w.q)}<br>Deine Antwort: <b>${esc(w.g)}</b><br>Richtig: <span>${esc(w.c)}</span></div>`).join("")||"<p>Alles richtig – ausgezeichnet!</p>";
+  app.innerHTML=`<div class="bar"><i style="width:100%"></i></div><div class="card"><p class="big">${j.score} / ${j.total}</p><p><b>${j.pct} %</b> – Note ${j.note}: ${esc(j.txt)}</p><p style="color:var(--ok);font-weight:700">Dein Ergebnis wurde an Smart Academy gesendet. Danke!</p>${secs}</div><div class="card"><b>Das solltest du wiederholen</b>${wrong}</div>`;
+  window.scrollTo(0,0);
+}
+gate();
+</script></body></html>
